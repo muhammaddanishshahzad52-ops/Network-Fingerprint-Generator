@@ -1,59 +1,111 @@
-import socket # We need this to resolve domain names to IP addresses
-import threading # We use threading to run the traffic generator in the background while we sniff packets
-import requests # This is a popular library for making HTTP requests. We'll use it to generate traffic to the target URL.
-from urllib.parse import urlparse # This helps us parse the URL to extract the domain name for DNS resolution
-from scapy.all import sniff, wrpcap # Scapy is a powerful packet manipulation library. We use it to capture and save network traffic.
+import socket
+import threading
+import requests
+from urllib.parse import urlparse
+from scapy.all import sniff, wrpcap, get_if_list
+from scapy.arch.windows import get_windows_if_list
+
+
+def get_active_iface(target_ip: str) -> str:
+    """
+    Auto-detect the correct Scapy/Npcap interface by:
+    1. Finding which local IP can route to target_ip via socket
+    2. Matching that local IP to a Scapy interface
+    Falls back to first non-loopback Scapy interface if matching fails.
+    """
+
+    # Step 1: Find the local IP used to reach the target
+    local_ip = None
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect((target_ip, 80))
+        local_ip = s.getsockname()[0]
+        s.close()
+        print(f"[*] Local IP used for routing: {local_ip}")
+    except Exception:
+        pass
+
+    # Step 2: Get all interfaces Scapy can actually sniff on
+    scapy_ifaces = get_if_list()
+    windows_ifaces = get_windows_if_list()
+
+    # Build a map: guid → scapy device string
+    guid_to_scapy = {}
+    for scapy in scapy_ifaces:
+        for win in windows_ifaces:
+            guid = win.get('guid', '')
+            if guid and guid.upper() in scapy.upper():
+                guid_to_scapy[guid.upper()] = scapy
+
+    # Step 3: Match local IP to a Windows interface
+    if local_ip:
+        for win in windows_ifaces:
+            addrs = win.get('ips', [])
+            if local_ip in addrs:
+                guid = win.get('guid', '').upper()
+                if guid in guid_to_scapy:
+                    iface = guid_to_scapy[guid]
+                    print(f"[*] Auto-detected interface: {win['name']} ({win['description']})")
+                    print(f"[*] Scapy device: {iface}")
+                    return iface
+
+    # Step 4: Fallback — first Scapy interface that isn't loopback
+    for iface in scapy_ifaces:
+        if 'Loopback' not in iface and 'NPF_' in iface:
+            print(f"[*] Fallback interface: {iface}")
+            return iface
+
+    raise RuntimeError(
+        "Could not find a usable network interface. "
+        "Make sure Npcap is installed and you are running as Administrator."
+    )
+
 
 def generate_traffic(url):
     """Silently visits the website in the background to generate network packets."""
     try:
-        # We use a standard browser User-Agent so websites don't block the automated request
-        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'} # Pretend to be a normal browser
-        requests.get(url, headers=headers, timeout=5) # We set a timeout to avoid hanging if the site is slow or unresponsive
+        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+        requests.get(url, headers=headers, timeout=5)
         print(f"[+] Automated traffic successfully generated for {url}")
     except Exception as e:
         print(f"[-] Failed to reach {url}: {e}")
 
+
 def capture_traffic(url, duration=10, output_file="temp.pcap"):
     """Captures traffic for a target URL and saves it to a .pcap file."""
     print(f"[*] Initializing capture sequence for: {url}")
-    
-    # Step 1: Parse the URL and resolve it to an IP address
-    domain = urlparse(url).netloc # Extract the domain name from the URL (e.g., "www.wikipedia.org") for DNS resolution stripping out the "http://" or "https://" and any path/query parameters
+
+    # Step 1: Resolve domain to IP
+    domain = urlparse(url).netloc
     if not domain:
         raise ValueError("Invalid URL. Must include http:// or https://")
-        
     try:
-        target_ip = socket.gethostbyname(domain) # This converts the domain name to an IP address (e.g., "www.wikipedia.org" -> "
+        target_ip = socket.gethostbyname(domain)
         print(f"[*] Resolved {domain} to IP: {target_ip}")
     except socket.gaierror:
         raise ValueError(f"Could not resolve domain: {domain}")
 
-    # Step 2: Start the automated traffic generator in a separate thread
-    # We do this so the script doesn't "pause" waiting for the website to load
-    traffic_thread = threading.Thread(target=generate_traffic, args=(url,)) # This creates a new thread that will run the generate_traffic function with the target URL as an argument
+    # Step 2: Auto-detect the correct interface for current network
+    iface = get_active_iface(target_ip)
+
+    # Step 3: Start traffic generator in background thread
+    traffic_thread = threading.Thread(target=generate_traffic, args=(url,))
     traffic_thread.start()
 
-    # Step 3: Sniff the network for the specified duration
-    print(f"[*] Sniffing active interface for {duration} seconds... Please wait.")
-    
-    # BPF (Berkeley Packet Filter) ensures we ONLY capture traffic to/from our target IP
-    # This prevents background noise from ruining the fingerprint
-    bpf_filter = f"host {target_ip}" 
-    packets = sniff(filter=bpf_filter, timeout=duration) # This captures packets that match the BPF filter for the specified duration (in seconds). The captured packets are stored in the 'packets' variable as a list of Scapy packet objects.
+    # Step 4: Sniff packets
+    print(f"[*] Sniffing for {duration} seconds... Please wait.")
+    bpf_filter = f"host {target_ip}"
+    packets = sniff(iface=iface, filter=bpf_filter, timeout=duration)
 
-    # Step 4: Save the raw packets to disk for Day 2 to process
-    wrpcap(output_file, packets) # Save all packets in memory to a .pcap file on disk. This file can be opened with Wireshark or processed with Scapy later.
+    # Step 5: Save to pcap
+    wrpcap(output_file, packets)
     print(f"[+] Capture complete! Saved {len(packets)} packets to {output_file}")
-    
+
     return output_file
 
-# --- Testing Block ---
-# This code only runs if you execute this file directly (not when Flask imports it later)
+
 if __name__ == "__main__":
     test_url = "https://www.wikipedia.org"
-    
-    # IMPORTANT: You must run this script as Administrator/root!
     try:
         capture_traffic(test_url)
     except Exception as err:
