@@ -1,125 +1,149 @@
 [
   {
-    "total_packets": 1225,
+    "total_packets": 248,
     "protocol_distribution": {
-      "HTTPS": 100.0
+      "DNS": 0.81,
+      "TCP": 44.35,
+      "HTTPS": 54.84
     },
-    "mean_packet_size": 1014.96,
-    "max_packet_size": 9942,
-    "total_bytes": 1243327,
+    "mean_packet_size": 917.76,
+    "max_packet_size": 13974,
+    "total_bytes": 227604,
     "unique_dest_ips": [
+      "192.168.100.1",
       "192.168.100.35",
-      "160.79.104.10"
+      "157.240.227.35"
     ],
-    "dns_queries": [],
+    "dns_queries": [
+      "www.facebook.com"
+    ],
     "size_buckets": {
-      "0-100": 560,
-      "101-500": 9,
-      "501-1000": 10,
-      "1001-1500": 539,
-      "1500+": 107
+      "0-100": 111,
+      "101-500": 18,
+      "501-1000": 13,
+      "1001-1500": 81,
+      "1500+": 25
     },
-    "site_url": "https://claude.com/product/claude-code"
+    "site_url": "https://www.facebook.com"
   },
   {
-    "total_packets": 114,
+    "total_packets": 439,
     "protocol_distribution": {
-      "HTTPS": 100.0
+      "TCP": 49.43,
+      "HTTPS": 50.57
     },
-    "mean_packet_size": 816.69,
-    "max_packet_size": 2882,
-    "total_bytes": 93103,
-    "unique_dest_ips": [
-      "192.168.100.35",
-      "160.79.104.10"
-    ],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 42,
-      "101-500": 8,
-      "501-1000": 8,
-      "1001-1500": 54,
-      "1500+": 2
-    },
-    "site_url": "https://www.anthropic.com"
-  },
-  {
-    "total_packets": 182,
-    "protocol_distribution": {
-      "HTTPS": 100.0
-    },
-    "mean_packet_size": 912.65,
-    "max_packet_size": 4290,
-    "total_bytes": 166102,
-    "unique_dest_ips": [
-      "192.168.100.35",
-      "151.101.142.214"
-    ],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 84,
-      "101-500": 5,
-      "501-1000": 5,
-      "1001-1500": 69,
-      "1500+": 19
-    },
-    "site_url": "https://www.twitch.tv"
-  },
-  {
-    "total_packets": 341,
-    "protocol_distribution": {
-      "HTTPS": 100.0
-    },
-    "mean_packet_size": 970.18,
-    "max_packet_size": 8406,
-    "total_bytes": 330831,
+    "mean_packet_size": 791.54,
+    "max_packet_size": 5622,
+    "total_bytes": 347487,
     "unique_dest_ips": [
       "192.168.100.35",
       "157.240.227.174"
     ],
     "dns_queries": [],
     "size_buckets": {
-      "0-100": 138,
-      "101-500": 16,
-      "501-1000": 13,
-      "1001-1500": 144,
-      "1500+": 30
+      "0-100": 218,
+      "101-500": 18,
+      "501-1000": 11,
+      "1001-1500": 166,
+      "1500+": 26
     },
     "site_url": "https://www.instagram.com"
   },
   {
-    "total_packets": 45,
+    "total_packets": 2,
     "protocol_distribution": {
-      "HTTPS": 100.0
+      "DNS": 100.0
     },
-    "mean_packet_size": 698.76,
-    "max_packet_size": 8526,
-    "total_bytes": 31444,
+    "mean_packet_size": 114,
+    "max_packet_size": 154,
+    "total_bytes": 228,
     "unique_dest_ips": [
-      "199.232.113.140",
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.tiktok.com"
+    ],
+    "size_buckets": {
+      "0-100": 1,
+      "101-500": 1,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.tiktok.com"
+  },
+  {
+    "total_packets": 280,
+    "protocol_distribution": {
+      "DNS": 2.14,
+      "TCP": 46.43,
+      "HTTPS": 51.43
+    },
+    "mean_packet_size": 810.35,
+    "max_packet_size": 9942,
+    "total_bytes": 226897,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "172.66.0.227"
+    ],
+    "dns_queries": [
+      "www.twitter.com",
+      "x.com",
+      "twitter.com"
+    ],
+    "size_buckets": {
+      "0-100": 138,
+      "101-500": 17,
+      "501-1000": 18,
+      "1001-1500": 90,
+      "1500+": 17
+    },
+    "site_url": "https://www.twitter.com"
+  },
+  {
+    "total_packets": 115,
+    "protocol_distribution": {
+      "DNS": 1.74,
+      "TCP": 46.09,
+      "HTTPS": 52.17
+    },
+    "mean_packet_size": 752.74,
+    "max_packet_size": 5702,
+    "total_bytes": 86565,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "34.149.46.130"
+    ],
+    "dns_queries": [
+      "www.snapchat.com"
+    ],
+    "size_buckets": {
+      "0-100": 55,
+      "101-500": 6,
+      "501-1000": 2,
+      "1001-1500": 50,
+      "1500+": 2
+    },
+    "site_url": "https://www.snapchat.com"
+  },
+  {
+    "total_packets": 1,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 194,
+    "max_packet_size": 194,
+    "total_bytes": 194,
+    "unique_dest_ips": [
       "192.168.100.35"
     ],
     "dns_queries": [],
     "size_buckets": {
-      "0-100": 25,
-      "101-500": 6,
-      "501-1000": 4,
-      "1001-1500": 7,
-      "1500+": 3
-    },
-    "site_url": "https://www.reddit.com"
-  },
-  {
-    "total_packets": 0,
-    "protocol_distribution": {},
-    "mean_packet_size": 0,
-    "max_packet_size": 0,
-    "total_bytes": 0,
-    "unique_dest_ips": [],
-    "dns_queries": [],
-    "size_buckets": {
       "0-100": 0,
-      "101-500": 0,
+      "101-500": 1,
       "501-1000": 0,
       "1001-1500": 0,
       "1500+": 0
@@ -127,182 +151,49 @@
     "site_url": "https://www.linkedin.com"
   },
   {
-    "total_packets": 70,
+    "total_packets": 212,
     "protocol_distribution": {
-      "HTTPS": 100.0
+      "DNS": 0.94,
+      "TCP": 42.45,
+      "HTTPS": 56.6
     },
-    "mean_packet_size": 866.51,
-    "max_packet_size": 8526,
-    "total_bytes": 60656,
+    "mean_packet_size": 1296.88,
+    "max_packet_size": 26882,
+    "total_bytes": 274938,
     "unique_dest_ips": [
-      "103.102.166.224",
-      "192.168.100.35"
-    ],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 31,
-      "101-500": 8,
-      "501-1000": 3,
-      "1001-1500": 22,
-      "1500+": 6
-    },
-    "site_url": "https://www.wikipedia.org"
-  },
-  {
-    "total_packets": 164,
-    "protocol_distribution": {
-      "HTTPS": 100.0
-    },
-    "mean_packet_size": 868.88,
-    "max_packet_size": 4290,
-    "total_bytes": 142496,
-    "unique_dest_ips": [
-      "199.232.112.81",
-      "192.168.100.35"
-    ],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 72,
-      "101-500": 6,
-      "501-1000": 4,
-      "1001-1500": 73,
-      "1500+": 9
-    },
-    "site_url": "https://www.bbc.com/news"
-  },
-  {
-    "total_packets": 29,
-    "protocol_distribution": {
-      "HTTPS": 100.0
-    },
-    "mean_packet_size": 699.59,
-    "max_packet_size": 8526,
-    "total_bytes": 20288,
-    "unique_dest_ips": [
-      "151.101.128.223",
-      "192.168.100.35"
-    ],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 17,
-      "101-500": 3,
-      "501-1000": 2,
-      "1001-1500": 6,
-      "1500+": 1
-    },
-    "site_url": "https://www.python.org"
-  },
-  {
-    "total_packets": 303,
-    "protocol_distribution": {
-      "HTTPS": 100.0
-    },
-    "mean_packet_size": 997.42,
-    "max_packet_size": 14174,
-    "total_bytes": 302218,
-    "unique_dest_ips": [
+      "192.168.100.1",
       "192.168.100.35",
-      "20.207.73.82"
+      "23.41.37.35"
     ],
-    "dns_queries": [],
+    "dns_queries": [
+      "www.pinterest.com"
+    ],
     "size_buckets": {
-      "0-100": 136,
-      "101-500": 20,
-      "501-1000": 4,
-      "1001-1500": 118,
-      "1500+": 25
+      "0-100": 95,
+      "101-500": 17,
+      "501-1000": 7,
+      "1001-1500": 62,
+      "1500+": 31
     },
-    "site_url": "https://www.github.com"
+    "site_url": "https://www.pinterest.com"
   },
   {
-    "total_packets": 152,
+    "total_packets": 67,
     "protocol_distribution": {
-      "HTTPS": 100.0
+      "DNS": 10.45,
+      "TCP": 89.55
     },
-    "mean_packet_size": 836.12,
-    "max_packet_size": 5706,
-    "total_bytes": 127090,
+    "mean_packet_size": 76.34,
+    "max_packet_size": 256,
+    "total_bytes": 5115,
     "unique_dest_ips": [
-      "198.252.206.1",
+      "192.168.100.1",
       "192.168.100.35"
     ],
     "dns_queries": [],
     "size_buckets": {
-      "0-100": 62,
-      "101-500": 12,
-      "501-1000": 12,
-      "1001-1500": 59,
-      "1500+": 7
-    },
-    "site_url": "https://www.stackoverflow.com"
-  },
-  {
-    "total_packets": 38,
-    "protocol_distribution": {
-      "HTTPS": 100.0
-    },
-    "mean_packet_size": 365.42,
-    "max_packet_size": 2878,
-    "total_bytes": 13886,
-    "unique_dest_ips": [
-      "20.207.73.85",
-      "192.168.100.35"
-    ],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 22,
-      "101-500": 10,
-      "501-1000": 2,
-      "1001-1500": 2,
-      "1500+": 2
-    },
-    "site_url": "https://api.github.com"
-  },
-  {
-    "total_packets": 0,
-    "protocol_distribution": {},
-    "mean_packet_size": 0,
-    "max_packet_size": 0,
-    "total_bytes": 0,
-    "unique_dest_ips": [],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 0,
-      "101-500": 0,
-      "501-1000": 0,
-      "1001-1500": 0,
-      "1500+": 0
-    },
-    "site_url": "https://httpbin.org/get"
-  },
-  {
-    "total_packets": 0,
-    "protocol_distribution": {},
-    "mean_packet_size": 0,
-    "max_packet_size": 0,
-    "total_bytes": 0,
-    "unique_dest_ips": [],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 0,
-      "101-500": 0,
-      "501-1000": 0,
-      "1001-1500": 0,
-      "1500+": 0
-    },
-    "site_url": "https://jsonplaceholder.typicode.com/posts"
-  },
-  {
-    "total_packets": 0,
-    "protocol_distribution": {},
-    "mean_packet_size": 0,
-    "max_packet_size": 0,
-    "total_bytes": 0,
-    "unique_dest_ips": [],
-    "dns_queries": [],
-    "size_buckets": {
-      "0-100": 0,
-      "101-500": 0,
+      "0-100": 56,
+      "101-500": 11,
       "501-1000": 0,
       "1001-1500": 0,
       "1500+": 0
@@ -310,25 +201,1050 @@
     "site_url": "https://www.youtube.com"
   },
   {
-    "total_packets": 317,
+    "total_packets": 101,
     "protocol_distribution": {
-      "HTTPS": 100.0
+      "DNS": 5.94,
+      "TCP": 44.55,
+      "HTTPS": 49.5
     },
-    "mean_packet_size": 894.64,
-    "max_packet_size": 8526,
-    "total_bytes": 283601,
+    "mean_packet_size": 623.32,
+    "max_packet_size": 2882,
+    "total_bytes": 62955,
     "unique_dest_ips": [
-      "142.250.202.46",
+      "192.168.100.1",
+      "192.168.100.35",
+      "195.8.215.137"
+    ],
+    "dns_queries": [
+      "www.dailymotion.com",
+      "v20.events.data.microsoft.com"
+    ],
+    "size_buckets": {
+      "0-100": 50,
+      "101-500": 11,
+      "501-1000": 6,
+      "1001-1500": 29,
+      "1500+": 5
+    },
+    "site_url": "https://www.dailymotion.com"
+  },
+  {
+    "total_packets": 164,
+    "protocol_distribution": {
+      "DNS": 4.27,
+      "TCP": 48.17,
+      "HTTPS": 47.56
+    },
+    "mean_packet_size": 868.37,
+    "max_packet_size": 5702,
+    "total_bytes": 142412,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "199.232.114.214"
+    ],
+    "dns_queries": [
+      "pti.store.microsoft.com",
+      "www.twitch.tv"
+    ],
+    "size_buckets": {
+      "0-100": 84,
+      "101-500": 8,
+      "501-1000": 4,
+      "1001-1500": 49,
+      "1500+": 19
+    },
+    "site_url": "https://www.twitch.tv"
+  },
+  {
+    "total_packets": 2,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 187.5,
+    "max_packet_size": 300,
+    "total_bytes": 375,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.netflix.com"
+    ],
+    "size_buckets": {
+      "0-100": 1,
+      "101-500": 1,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.netflix.com"
+  },
+  {
+    "total_packets": 1,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 102,
+    "max_packet_size": 102,
+    "total_bytes": 102,
+    "unique_dest_ips": [
       "192.168.100.35"
     ],
     "dns_queries": [],
     "size_buckets": {
-      "0-100": 154,
-      "101-500": 11,
-      "501-1000": 11,
-      "1001-1500": 106,
-      "1500+": 35
+      "0-100": 0,
+      "101-500": 1,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
     },
-    "site_url": "https://gemini.google.com"
+    "site_url": "https://www.geo.tv"
+  },
+  {
+    "total_packets": 67,
+    "protocol_distribution": {
+      "DNS": 11.94,
+      "TCP": 88.06
+    },
+    "mean_packet_size": 70.58,
+    "max_packet_size": 216,
+    "total_bytes": 4729,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.dawn.com"
+    ],
+    "size_buckets": {
+      "0-100": 60,
+      "101-500": 7,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.dawn.com"
+  },
+  {
+    "total_packets": 80,
+    "protocol_distribution": {
+      "DNS": 2.5,
+      "TCP": 45.0,
+      "HTTPS": 52.5
+    },
+    "mean_packet_size": 1101.06,
+    "max_packet_size": 25470,
+    "total_bytes": 88085,
+    "unique_dest_ips": [
+      "104.26.7.13",
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.arynews.tv"
+    ],
+    "size_buckets": {
+      "0-100": 39,
+      "101-500": 5,
+      "501-1000": 4,
+      "1001-1500": 26,
+      "1500+": 6
+    },
+    "site_url": "https://www.arynews.tv"
+  },
+  {
+    "total_packets": 80,
+    "protocol_distribution": {
+      "DNS": 2.5,
+      "TCP": 47.5,
+      "HTTPS": 50.0
+    },
+    "mean_packet_size": 592.73,
+    "max_packet_size": 4294,
+    "total_bytes": 47418,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "104.17.71.37"
+    ],
+    "dns_queries": [
+      "www.thenews.com.pk"
+    ],
+    "size_buckets": {
+      "0-100": 45,
+      "101-500": 5,
+      "501-1000": 7,
+      "1001-1500": 20,
+      "1500+": 3
+    },
+    "site_url": "https://www.thenews.com.pk"
+  },
+  {
+    "total_packets": 151,
+    "protocol_distribution": {
+      "DNS": 3.31,
+      "TCP": 49.67,
+      "HTTPS": 47.02
+    },
+    "mean_packet_size": 886.13,
+    "max_packet_size": 11354,
+    "total_bytes": 133805,
+    "unique_dest_ips": [
+      "104.17.205.75",
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.express.pk"
+    ],
+    "size_buckets": {
+      "0-100": 74,
+      "101-500": 12,
+      "501-1000": 3,
+      "1001-1500": 51,
+      "1500+": 11
+    },
+    "site_url": "https://www.express.pk"
+  },
+  {
+    "total_packets": 5,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 91,
+    "max_packet_size": 107,
+    "total_bytes": 455,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "jang.com.pk"
+    ],
+    "size_buckets": {
+      "0-100": 2,
+      "101-500": 3,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.jang.com.pk"
+  },
+  {
+    "total_packets": 113,
+    "protocol_distribution": {
+      "DNS": 8.85,
+      "TCP": 61.95,
+      "HTTPS": 29.2
+    },
+    "mean_packet_size": 465.48,
+    "max_packet_size": 8214,
+    "total_bytes": 52599,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "66.113.163.72"
+    ],
+    "dns_queries": [
+      "catalog.gamepass.com",
+      "www.dunya.tv"
+    ],
+    "size_buckets": {
+      "0-100": 79,
+      "101-500": 12,
+      "501-1000": 6,
+      "1001-1500": 7,
+      "1500+": 9
+    },
+    "site_url": "https://www.dunya.tv"
+  },
+  {
+    "total_packets": 144,
+    "protocol_distribution": {
+      "DNS": 3.47,
+      "TCP": 47.92,
+      "HTTPS": 48.61
+    },
+    "mean_packet_size": 1325.57,
+    "max_packet_size": 24058,
+    "total_bytes": 190882,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "199.232.112.81",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.bbc.com"
+    ],
+    "size_buckets": {
+      "0-100": 73,
+      "101-500": 11,
+      "501-1000": 4,
+      "1001-1500": 35,
+      "1500+": 21
+    },
+    "site_url": "https://www.bbc.com/urdu"
+  },
+  {
+    "total_packets": 60,
+    "protocol_distribution": {
+      "DNS": 13.33,
+      "TCP": 40.0,
+      "HTTPS": 46.67
+    },
+    "mean_packet_size": 742.03,
+    "max_packet_size": 5702,
+    "total_bytes": 44522,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "99.86.20.102",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.samaa.tv"
+    ],
+    "size_buckets": {
+      "0-100": 28,
+      "101-500": 9,
+      "501-1000": 2,
+      "1001-1500": 17,
+      "1500+": 4
+    },
+    "site_url": "https://www.samaa.tv"
+  },
+  {
+    "total_packets": 155,
+    "protocol_distribution": {
+      "DNS": 1.94,
+      "TCP": 54.19,
+      "HTTPS": 43.87
+    },
+    "mean_packet_size": 1152.75,
+    "max_packet_size": 12762,
+    "total_bytes": 178677,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "47.246.174.197"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 84,
+      "101-500": 12,
+      "501-1000": 4,
+      "1001-1500": 34,
+      "1500+": 21
+    },
+    "site_url": "https://www.daraz.pk"
+  },
+  {
+    "total_packets": 76,
+    "protocol_distribution": {
+      "DNS": 2.63,
+      "TCP": 55.26,
+      "HTTPS": 42.11
+    },
+    "mean_packet_size": 881.97,
+    "max_packet_size": 14174,
+    "total_bytes": 67030,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "172.67.72.209"
+    ],
+    "dns_queries": [
+      "www.pakwheels.com"
+    ],
+    "size_buckets": {
+      "0-100": 45,
+      "101-500": 6,
+      "501-1000": 5,
+      "1001-1500": 13,
+      "1500+": 7
+    },
+    "site_url": "https://www.pakwheels.com"
+  },
+  {
+    "total_packets": 2,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 113.5,
+    "max_packet_size": 153,
+    "total_bytes": 227,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.zameen.com"
+    ],
+    "size_buckets": {
+      "0-100": 1,
+      "101-500": 1,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.zameen.com"
+  },
+  {
+    "total_packets": 1173,
+    "protocol_distribution": {
+      "DNS": 0.17,
+      "TCP": 46.55,
+      "HTTPS": 53.28
+    },
+    "mean_packet_size": 1138.21,
+    "max_packet_size": 16998,
+    "total_bytes": 1335115,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "172.64.153.143",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.olx.com.pk"
+    ],
+    "size_buckets": {
+      "0-100": 561,
+      "101-500": 14,
+      "501-1000": 22,
+      "1001-1500": 442,
+      "1500+": 134
+    },
+    "site_url": "https://www.olx.com.pk"
+  },
+  {
+    "total_packets": 5,
+    "protocol_distribution": {
+      "DNS": 40.0,
+      "TCP": 60.0
+    },
+    "mean_packet_size": 72.8,
+    "max_packet_size": 91,
+    "total_bytes": 364,
+    "unique_dest_ips": [
+      "116.0.44.219",
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.goto.com.pk"
+    ],
+    "size_buckets": {
+      "0-100": 5,
+      "101-500": 0,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.goto.com.pk"
+  },
+  {
+    "total_packets": 23,
+    "protocol_distribution": {
+      "DNS": 13.04,
+      "TCP": 86.96
+    },
+    "mean_packet_size": 70.96,
+    "max_packet_size": 216,
+    "total_bytes": 1632,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 20,
+      "101-500": 3,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.telemart.pk"
+  },
+  {
+    "total_packets": 12,
+    "protocol_distribution": {
+      "DNS": 16.67,
+      "TCP": 50.0,
+      "HTTPS": 33.33
+    },
+    "mean_packet_size": 290.92,
+    "max_packet_size": 1466,
+    "total_bytes": 3491,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "111.68.100.163"
+    ],
+    "dns_queries": [
+      "www.hec.gov.pk"
+    ],
+    "size_buckets": {
+      "0-100": 9,
+      "101-500": 0,
+      "501-1000": 2,
+      "1001-1500": 1,
+      "1500+": 0
+    },
+    "site_url": "https://www.hec.gov.pk"
+  },
+  {
+    "total_packets": 69,
+    "protocol_distribution": {
+      "DNS": 5.8,
+      "TCP": 44.93,
+      "HTTPS": 49.28
+    },
+    "mean_packet_size": 671.87,
+    "max_packet_size": 8526,
+    "total_bytes": 46359,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "111.68.103.27",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "westus-0.in.applicationinsights.azure.com",
+      "www.pu.edu.pk"
+    ],
+    "size_buckets": {
+      "0-100": 37,
+      "101-500": 12,
+      "501-1000": 2,
+      "1001-1500": 13,
+      "1500+": 5
+    },
+    "site_url": "https://www.pu.edu.pk"
+  },
+  {
+    "total_packets": 121,
+    "protocol_distribution": {
+      "DNS": 3.31,
+      "TCP": 39.67,
+      "HTTPS": 57.02
+    },
+    "mean_packet_size": 614.74,
+    "max_packet_size": 2878,
+    "total_bytes": 74383,
+    "unique_dest_ips": [
+      "172.67.142.140",
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.uet.edu.pk"
+    ],
+    "size_buckets": {
+      "0-100": 53,
+      "101-500": 17,
+      "501-1000": 12,
+      "1001-1500": 36,
+      "1500+": 3
+    },
+    "site_url": "https://www.uet.edu.pk"
+  },
+  {
+    "total_packets": 68,
+    "protocol_distribution": {
+      "DNS": 8.82,
+      "TCP": 61.76,
+      "HTTPS": 29.41
+    },
+    "mean_packet_size": 238.6,
+    "max_packet_size": 1254,
+    "total_bytes": 16225,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "111.68.101.98"
+    ],
+    "dns_queries": [
+      "www.nust.edu.pk",
+      "nust.edu.pk"
+    ],
+    "size_buckets": {
+      "0-100": 45,
+      "101-500": 13,
+      "501-1000": 3,
+      "1001-1500": 7,
+      "1500+": 0
+    },
+    "site_url": "https://www.nust.edu.pk"
+  },
+  {
+    "total_packets": 2,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 94,
+    "max_packet_size": 110,
+    "total_bytes": 188,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.comsats.edu.pk"
+    ],
+    "size_buckets": {
+      "0-100": 1,
+      "101-500": 1,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.comsats.edu.pk"
+  },
+  {
+    "total_packets": 227,
+    "protocol_distribution": {
+      "DNS": 2.2,
+      "TCP": 51.1,
+      "HTTPS": 46.7
+    },
+    "mean_packet_size": 1190.96,
+    "max_packet_size": 14174,
+    "total_bytes": 270348,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "143.204.106.45"
+    ],
+    "dns_queries": [
+      "www.coursera.org"
+    ],
+    "size_buckets": {
+      "0-100": 118,
+      "101-500": 13,
+      "501-1000": 6,
+      "1001-1500": 58,
+      "1500+": 32
+    },
+    "site_url": "https://www.coursera.org"
+  },
+  {
+    "site_url": "https://www.khan-academy.org",
+    "error": "DNS failed: www.khan-academy.org"
+  },
+  {
+    "total_packets": 2,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 136,
+    "max_packet_size": 196,
+    "total_bytes": 272,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.nadra.gov.pk"
+    ],
+    "size_buckets": {
+      "0-100": 1,
+      "101-500": 1,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.nadra.gov.pk"
+  },
+  {
+    "total_packets": 113,
+    "protocol_distribution": {
+      "DNS": 2.65,
+      "TCP": 55.75,
+      "HTTPS": 41.59
+    },
+    "mean_packet_size": 571.82,
+    "max_packet_size": 2878,
+    "total_bytes": 64616,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "103.125.60.60"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 65,
+      "101-500": 7,
+      "501-1000": 5,
+      "1001-1500": 32,
+      "1500+": 4
+    },
+    "site_url": "https://www.fbr.gov.pk"
+  },
+  {
+    "total_packets": 16,
+    "protocol_distribution": {
+      "DNS": 12.5,
+      "TCP": 43.75,
+      "HTTPS": 43.75
+    },
+    "mean_packet_size": 766.62,
+    "max_packet_size": 5702,
+    "total_bytes": 12266,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "203.101.184.84"
+    ],
+    "dns_queries": [
+      "www.pakistan.gov.pk"
+    ],
+    "size_buckets": {
+      "0-100": 10,
+      "101-500": 1,
+      "501-1000": 2,
+      "1001-1500": 1,
+      "1500+": 2
+    },
+    "site_url": "https://www.pakistan.gov.pk"
+  },
+  {
+    "total_packets": 91,
+    "protocol_distribution": {
+      "DNS": 4.4,
+      "TCP": 51.65,
+      "HTTPS": 43.96
+    },
+    "mean_packet_size": 559.03,
+    "max_packet_size": 4290,
+    "total_bytes": 50872,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "172.66.157.118"
+    ],
+    "dns_queries": [
+      "www.secp.gov.pk"
+    ],
+    "size_buckets": {
+      "0-100": 52,
+      "101-500": 6,
+      "501-1000": 5,
+      "1001-1500": 27,
+      "1500+": 1
+    },
+    "site_url": "https://www.secp.gov.pk"
+  },
+  {
+    "total_packets": 114,
+    "protocol_distribution": {
+      "DNS": 1.75,
+      "TCP": 46.49,
+      "HTTPS": 51.75
+    },
+    "mean_packet_size": 681.39,
+    "max_packet_size": 4290,
+    "total_bytes": 77678,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "45.60.79.176"
+    ],
+    "dns_queries": [
+      "www.hbl.com"
+    ],
+    "size_buckets": {
+      "0-100": 55,
+      "101-500": 12,
+      "501-1000": 7,
+      "1001-1500": 35,
+      "1500+": 5
+    },
+    "site_url": "https://www.hbl.com"
+  },
+  {
+    "total_packets": 4,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 135.5,
+    "max_packet_size": 197,
+    "total_bytes": 542,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.mcb.com.pk"
+    ],
+    "size_buckets": {
+      "0-100": 2,
+      "101-500": 2,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.mcb.com.pk"
+  },
+  {
+    "total_packets": 104,
+    "protocol_distribution": {
+      "DNS": 5.77,
+      "TCP": 36.54,
+      "HTTPS": 57.69
+    },
+    "mean_packet_size": 988.23,
+    "max_packet_size": 8502,
+    "total_bytes": 102776,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "103.8.14.50"
+    ],
+    "dns_queries": [
+      "presence-public-service-prod.social.live.on.epicgames.com",
+      "www.ubldigital.com"
+    ],
+    "size_buckets": {
+      "0-100": 39,
+      "101-500": 12,
+      "501-1000": 9,
+      "1001-1500": 36,
+      "1500+": 8
+    },
+    "site_url": "https://www.ubldigital.com"
+  },
+  {
+    "total_packets": 63,
+    "protocol_distribution": {
+      "DNS": 1.59,
+      "TCP": 41.27,
+      "HTTPS": 57.14
+    },
+    "mean_packet_size": 824.48,
+    "max_packet_size": 11350,
+    "total_bytes": 51942,
+    "unique_dest_ips": [
+      "192.168.100.35",
+      "67.225.171.21"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 29,
+      "101-500": 7,
+      "501-1000": 7,
+      "1001-1500": 18,
+      "1500+": 2
+    },
+    "site_url": "https://www.jazzcash.com.pk"
+  },
+  {
+    "total_packets": 85,
+    "protocol_distribution": {
+      "DNS": 2.35,
+      "TCP": 47.06,
+      "HTTPS": 50.59
+    },
+    "mean_packet_size": 884.91,
+    "max_packet_size": 11350,
+    "total_bytes": 75217,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "18.142.75.3",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.easypaisa.com.pk"
+    ],
+    "size_buckets": {
+      "0-100": 43,
+      "101-500": 10,
+      "501-1000": 5,
+      "1001-1500": 22,
+      "1500+": 5
+    },
+    "site_url": "https://www.easypaisa.com.pk"
+  },
+  {
+    "total_packets": 2,
+    "protocol_distribution": {
+      "DNS": 100.0
+    },
+    "mean_packet_size": 138,
+    "max_packet_size": 202,
+    "total_bytes": 276,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.google.com"
+    ],
+    "size_buckets": {
+      "0-100": 1,
+      "101-500": 1,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.google.com"
+  },
+  {
+    "total_packets": 66,
+    "protocol_distribution": {
+      "DNS": 1.52,
+      "TCP": 39.39,
+      "HTTPS": 59.09
+    },
+    "mean_packet_size": 916.82,
+    "max_packet_size": 9938,
+    "total_bytes": 60510,
+    "unique_dest_ips": [
+      "103.102.166.224",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 28,
+      "101-500": 9,
+      "501-1000": 3,
+      "1001-1500": 21,
+      "1500+": 5
+    },
+    "site_url": "https://www.wikipedia.org"
+  },
+  {
+    "total_packets": 305,
+    "protocol_distribution": {
+      "DNS": 0.66,
+      "TCP": 42.95,
+      "HTTPS": 56.39
+    },
+    "mean_packet_size": 998.77,
+    "max_packet_size": 15586,
+    "total_bytes": 304626,
+    "unique_dest_ips": [
+      "20.207.73.82",
+      "192.168.100.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [
+      "www.github.com"
+    ],
+    "size_buckets": {
+      "0-100": 136,
+      "101-500": 23,
+      "501-1000": 5,
+      "1001-1500": 122,
+      "1500+": 19
+    },
+    "site_url": "https://www.github.com"
+  },
+  {
+    "total_packets": 204,
+    "protocol_distribution": {
+      "DNS": 1.47,
+      "TCP": 45.1,
+      "HTTPS": 53.43
+    },
+    "mean_packet_size": 666.81,
+    "max_packet_size": 4294,
+    "total_bytes": 136029,
+    "unique_dest_ips": [
+      "198.252.206.1",
+      "192.168.100.35",
+      "192.168.100.1"
+    ],
+    "dns_queries": [
+      "stackoverflow.com"
+    ],
+    "size_buckets": {
+      "0-100": 99,
+      "101-500": 13,
+      "501-1000": 16,
+      "1001-1500": 72,
+      "1500+": 4
+    },
+    "site_url": "https://www.stackoverflow.com"
+  },
+  {
+    "total_packets": 140,
+    "protocol_distribution": {
+      "DNS": 5.71,
+      "TCP": 62.86,
+      "HTTPS": 31.43
+    },
+    "mean_packet_size": 253.82,
+    "max_packet_size": 2878,
+    "total_bytes": 35535,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "20.207.73.85"
+    ],
+    "dns_queries": [
+      "api.github.com",
+      "www.google.com"
+    ],
+    "size_buckets": {
+      "0-100": 97,
+      "101-500": 26,
+      "501-1000": 4,
+      "1001-1500": 10,
+      "1500+": 3
+    },
+    "site_url": "https://api.github.com"
+  },
+  {
+    "total_packets": 141,
+    "protocol_distribution": {
+      "DNS": 3.55,
+      "TCP": 59.57,
+      "HTTPS": 36.88
+    },
+    "mean_packet_size": 524.6,
+    "max_packet_size": 12762,
+    "total_bytes": 73968,
+    "unique_dest_ips": [
+      "199.232.115.42",
+      "192.168.100.35",
+      "192.168.100.1"
+    ],
+    "dns_queries": [
+      "open.spotify.com"
+    ],
+    "size_buckets": {
+      "0-100": 89,
+      "101-500": 13,
+      "501-1000": 11,
+      "1001-1500": 21,
+      "1500+": 7
+    },
+    "site_url": "https://www.spotify.com"
+  },
+  {
+    "total_packets": 38,
+    "protocol_distribution": {
+      "DNS": 5.26,
+      "TCP": 57.89,
+      "HTTPS": 36.84
+    },
+    "mean_packet_size": 387.87,
+    "max_packet_size": 4290,
+    "total_bytes": 14739,
+    "unique_dest_ips": [
+      "192.168.100.1",
+      "192.168.100.35",
+      "18.64.147.184"
+    ],
+    "dns_queries": [
+      "www.imdb.com"
+    ],
+    "size_buckets": {
+      "0-100": 23,
+      "101-500": 9,
+      "501-1000": 4,
+      "1001-1500": 0,
+      "1500+": 2
+    },
+    "site_url": "https://www.imdb.com"
   }
 ]

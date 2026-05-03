@@ -10,7 +10,7 @@ from collections import Counter
 import statistics
 
 
-# ── Interface auto-detection (from your capture.py) ──────────────────────────
+# ── Interface auto-detection ──────────────────────────────────────────────────
 
 def get_active_iface(target_ip):
     local_ip = None
@@ -67,7 +67,11 @@ def _classify_packet_protocol(pkt):
     if pkt.haslayer(TCP):
         tcp = pkt[TCP]
         if tcp.dport == 443 or tcp.sport == 443:
-            return "HTTPS"
+            if pkt.haslayer('Raw'):
+                return "HTTPS"
+            return "TCP"
+        if tcp.dport == 80 or tcp.sport == 80:
+            return "HTTP"
         return "TCP"
     if pkt.haslayer(UDP):
         return "UDP"
@@ -149,27 +153,26 @@ def capture_and_extract(url, duration=10):
 
     domain = urlparse(url).netloc
     if not domain:
-        return {"error": "Invalid URL"}
+        return {"site_url": url, "error": "Invalid URL"}
 
     try:
         target_ip = socket.gethostbyname(domain)
         print(f"  Resolved: {domain} → {target_ip}")
     except socket.gaierror:
         print(f"  DNS failed for {domain}")
-        return {"error": f"DNS failed: {domain}"}
+        return {"site_url": url, "error": f"DNS failed: {domain}"}
 
     try:
         iface = get_active_iface(target_ip)
         print(f"  Interface: {iface}")
     except RuntimeError as e:
-        return {"error": str(e)}
+        return {"site_url": url, "error": str(e)}
 
-    # Start traffic in background
     t = threading.Thread(target=generate_traffic, args=(url,))
     t.start()
 
     print(f"  Sniffing for {duration} seconds...")
-    bpf_filter = f"host {target_ip}"
+    bpf_filter = f"host {target_ip} or port 53"
     packets = sniff(iface=iface, filter=bpf_filter, timeout=duration)
     print(f"  Captured: {len(packets)} packets")
 
@@ -178,52 +181,110 @@ def capture_and_extract(url, duration=10):
     return features
 
 
-# ── Main test runner ──────────────────────────────────────────────────────────
+# ── 50 Common Pakistani websites ─────────────────────────────────────────────
 
 TEST_URLS = [
-    # Streaming
-    "https://claude.com/product/claude-code",
-    "https://www.anthropic.com",
-    "https://www.twitch.tv",
 
-    # Social Media
+    # ── Social Media ──────────────────────────────────────────
+    "https://www.facebook.com",
     "https://www.instagram.com",
-    "https://www.reddit.com",
+    "https://www.tiktok.com",
+    "https://www.twitter.com",
+    "https://www.snapchat.com",
     "https://www.linkedin.com",
+    "https://www.pinterest.com",
 
-    # Static Content
+    # ── Video / Streaming ─────────────────────────────────────
+    "https://www.youtube.com",
+    "https://www.dailymotion.com",
+    "https://www.twitch.tv",
+    "https://www.netflix.com",
+
+    # ── News Pakistan ─────────────────────────────────────────
+    "https://www.geo.tv",
+    "https://www.dawn.com",
+    "https://www.arynews.tv",
+    "https://www.thenews.com.pk",
+    "https://www.express.pk",
+    "https://www.jang.com.pk",
+    "https://www.dunya.tv",
+    "https://www.bbc.com/urdu",
+    "https://www.samaa.tv",
+
+    # ── E-Commerce Pakistan ───────────────────────────────────
+    "https://www.daraz.pk",
+    "https://www.pakwheels.com",
+    "https://www.zameen.com",
+    "https://www.olx.com.pk",
+    "https://www.goto.com.pk",
+    "https://www.telemart.pk",
+
+    # ── Education ─────────────────────────────────────────────
+    "https://www.hec.gov.pk",
+    "https://www.pu.edu.pk",
+    "https://www.uet.edu.pk",
+    "https://www.nust.edu.pk",
+    "https://www.comsats.edu.pk",
+    "https://www.coursera.org",
+    "https://www.khan-academy.org",
+
+    # ── Government Pakistan ───────────────────────────────────
+    "https://www.nadra.gov.pk",
+    "https://www.fbr.gov.pk",
+    "https://www.pakistan.gov.pk",
+    "https://www.secp.gov.pk",
+
+    # ── Banking / Finance ─────────────────────────────────────
+    "https://www.hbl.com",
+    "https://www.mcb.com.pk",
+    "https://www.ubldigital.com",
+    "https://www.jazzcash.com.pk",
+    "https://www.easypaisa.com.pk",
+
+    # ── Tech / Search ─────────────────────────────────────────
+    "https://www.google.com",
     "https://www.wikipedia.org",
-    "https://www.bbc.com/news",
-    "https://www.python.org",
     "https://www.github.com",
     "https://www.stackoverflow.com",
-
-    # API-Heavy
     "https://api.github.com",
-    "https://httpbin.org/get",
-    "https://jsonplaceholder.typicode.com/posts",
 
-    # Unknown / blocks requests
-    "https://www.youtube.com",
-    "https://gemini.google.com",
+    # ── Entertainment ─────────────────────────────────────────
+    "https://www.spotify.com",
+    "https://www.imdb.com",
 ]
 
-if __name__ == "__main__":
-    results = []
 
-    for url in TEST_URLS:
+# ── Main runner ───────────────────────────────────────────────────────────────
+
+if __name__ == "__main__":
+    print(f"Starting tests for {len(TEST_URLS)} URLs")
+    print(f"Estimated time: ~{len(TEST_URLS) * 10 // 60} minutes")
+    print("=" * 60)
+
+    results = []
+    failed  = []
+
+    for i, url in enumerate(TEST_URLS, 1):
+        print(f"\n[{i}/{len(TEST_URLS)}]", end="")
         try:
             data = capture_and_extract(url, duration=10)
             results.append(data)
+            pkts = data.get('total_packets', 0)
+            byt  = data.get('total_bytes', 0)
+            print(f"  → {pkts} packets, {byt} bytes")
         except Exception as e:
             print(f"  ERROR: {e}")
             results.append({"site_url": url, "error": str(e)})
+            failed.append(url)
 
-    # Save all results to a JSON file
+    # Save full results
     with open("test_results.json", "w") as f:
         json.dump(results, f, indent=2)
 
+    # Print summary
     print(f"\n{'='*60}")
-    print(f"  Done! Results saved to test_results.json")
-    print(f"  Share that file and I will write accurate classify rules")
+    print(f"  Done! {len(TEST_URLS) - len(failed)}/{len(TEST_URLS)} succeeded")
+    print(f"  Results saved to test_results.json")
+    if failed:
+        print(f"  Failed URLs: {failed}")
     print(f"{'='*60}")
