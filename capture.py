@@ -64,8 +64,11 @@ def get_active_iface(target_ip: str) -> str:
 def generate_traffic(url):
     """Silently visits the website in the background to generate network packets."""
     try:
+        import time
         headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
-        requests.get(url, headers=headers, timeout=5)
+        requests.get(url, headers=headers, timeout=5)  # first request
+        time.sleep(2)                                   # wait for follow-up packets
+        requests.get(url, headers=headers, timeout=5)  # second request
         print(f"[+] Automated traffic successfully generated for {url}")
     except Exception as e:
         print(f"[-] Failed to reach {url}: {e}")
@@ -94,7 +97,7 @@ def capture_traffic(url, duration=10, output_file="temp.pcap"):
 
     # Step 4: Sniff packets
     print(f"[*] Sniffing for {duration} seconds... Please wait.")
-    bpf_filter = f"host {target_ip}"
+    bpf_filter = f"host {target_ip} or port 53"
     packets = sniff(iface=iface, filter=bpf_filter, timeout=duration)
 
     # Step 5: Save to pcap

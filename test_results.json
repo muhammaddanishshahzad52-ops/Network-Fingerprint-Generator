@@ -1,0 +1,334 @@
+[
+  {
+    "total_packets": 1225,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 1014.96,
+    "max_packet_size": 9942,
+    "total_bytes": 1243327,
+    "unique_dest_ips": [
+      "192.168.100.35",
+      "160.79.104.10"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 560,
+      "101-500": 9,
+      "501-1000": 10,
+      "1001-1500": 539,
+      "1500+": 107
+    },
+    "site_url": "https://claude.com/product/claude-code"
+  },
+  {
+    "total_packets": 114,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 816.69,
+    "max_packet_size": 2882,
+    "total_bytes": 93103,
+    "unique_dest_ips": [
+      "192.168.100.35",
+      "160.79.104.10"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 42,
+      "101-500": 8,
+      "501-1000": 8,
+      "1001-1500": 54,
+      "1500+": 2
+    },
+    "site_url": "https://www.anthropic.com"
+  },
+  {
+    "total_packets": 182,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 912.65,
+    "max_packet_size": 4290,
+    "total_bytes": 166102,
+    "unique_dest_ips": [
+      "192.168.100.35",
+      "151.101.142.214"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 84,
+      "101-500": 5,
+      "501-1000": 5,
+      "1001-1500": 69,
+      "1500+": 19
+    },
+    "site_url": "https://www.twitch.tv"
+  },
+  {
+    "total_packets": 341,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 970.18,
+    "max_packet_size": 8406,
+    "total_bytes": 330831,
+    "unique_dest_ips": [
+      "192.168.100.35",
+      "157.240.227.174"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 138,
+      "101-500": 16,
+      "501-1000": 13,
+      "1001-1500": 144,
+      "1500+": 30
+    },
+    "site_url": "https://www.instagram.com"
+  },
+  {
+    "total_packets": 45,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 698.76,
+    "max_packet_size": 8526,
+    "total_bytes": 31444,
+    "unique_dest_ips": [
+      "199.232.113.140",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 25,
+      "101-500": 6,
+      "501-1000": 4,
+      "1001-1500": 7,
+      "1500+": 3
+    },
+    "site_url": "https://www.reddit.com"
+  },
+  {
+    "total_packets": 0,
+    "protocol_distribution": {},
+    "mean_packet_size": 0,
+    "max_packet_size": 0,
+    "total_bytes": 0,
+    "unique_dest_ips": [],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 0,
+      "101-500": 0,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.linkedin.com"
+  },
+  {
+    "total_packets": 70,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 866.51,
+    "max_packet_size": 8526,
+    "total_bytes": 60656,
+    "unique_dest_ips": [
+      "103.102.166.224",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 31,
+      "101-500": 8,
+      "501-1000": 3,
+      "1001-1500": 22,
+      "1500+": 6
+    },
+    "site_url": "https://www.wikipedia.org"
+  },
+  {
+    "total_packets": 164,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 868.88,
+    "max_packet_size": 4290,
+    "total_bytes": 142496,
+    "unique_dest_ips": [
+      "199.232.112.81",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 72,
+      "101-500": 6,
+      "501-1000": 4,
+      "1001-1500": 73,
+      "1500+": 9
+    },
+    "site_url": "https://www.bbc.com/news"
+  },
+  {
+    "total_packets": 29,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 699.59,
+    "max_packet_size": 8526,
+    "total_bytes": 20288,
+    "unique_dest_ips": [
+      "151.101.128.223",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 17,
+      "101-500": 3,
+      "501-1000": 2,
+      "1001-1500": 6,
+      "1500+": 1
+    },
+    "site_url": "https://www.python.org"
+  },
+  {
+    "total_packets": 303,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 997.42,
+    "max_packet_size": 14174,
+    "total_bytes": 302218,
+    "unique_dest_ips": [
+      "192.168.100.35",
+      "20.207.73.82"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 136,
+      "101-500": 20,
+      "501-1000": 4,
+      "1001-1500": 118,
+      "1500+": 25
+    },
+    "site_url": "https://www.github.com"
+  },
+  {
+    "total_packets": 152,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 836.12,
+    "max_packet_size": 5706,
+    "total_bytes": 127090,
+    "unique_dest_ips": [
+      "198.252.206.1",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 62,
+      "101-500": 12,
+      "501-1000": 12,
+      "1001-1500": 59,
+      "1500+": 7
+    },
+    "site_url": "https://www.stackoverflow.com"
+  },
+  {
+    "total_packets": 38,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 365.42,
+    "max_packet_size": 2878,
+    "total_bytes": 13886,
+    "unique_dest_ips": [
+      "20.207.73.85",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 22,
+      "101-500": 10,
+      "501-1000": 2,
+      "1001-1500": 2,
+      "1500+": 2
+    },
+    "site_url": "https://api.github.com"
+  },
+  {
+    "total_packets": 0,
+    "protocol_distribution": {},
+    "mean_packet_size": 0,
+    "max_packet_size": 0,
+    "total_bytes": 0,
+    "unique_dest_ips": [],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 0,
+      "101-500": 0,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://httpbin.org/get"
+  },
+  {
+    "total_packets": 0,
+    "protocol_distribution": {},
+    "mean_packet_size": 0,
+    "max_packet_size": 0,
+    "total_bytes": 0,
+    "unique_dest_ips": [],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 0,
+      "101-500": 0,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://jsonplaceholder.typicode.com/posts"
+  },
+  {
+    "total_packets": 0,
+    "protocol_distribution": {},
+    "mean_packet_size": 0,
+    "max_packet_size": 0,
+    "total_bytes": 0,
+    "unique_dest_ips": [],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 0,
+      "101-500": 0,
+      "501-1000": 0,
+      "1001-1500": 0,
+      "1500+": 0
+    },
+    "site_url": "https://www.youtube.com"
+  },
+  {
+    "total_packets": 317,
+    "protocol_distribution": {
+      "HTTPS": 100.0
+    },
+    "mean_packet_size": 894.64,
+    "max_packet_size": 8526,
+    "total_bytes": 283601,
+    "unique_dest_ips": [
+      "142.250.202.46",
+      "192.168.100.35"
+    ],
+    "dns_queries": [],
+    "size_buckets": {
+      "0-100": 154,
+      "101-500": 11,
+      "501-1000": 11,
+      "1001-1500": 106,
+      "1500+": 35
+    },
+    "site_url": "https://gemini.google.com"
+  }
+]

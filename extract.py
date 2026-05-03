@@ -3,21 +3,36 @@ from collections import Counter
 import statistics
 
 def _classify_packet_protocol(pkt):
-    """Return a single protocol label for a packet (priority order matters)."""
+    """Return a protocol label per FR-3: TCP, UDP, DNS, HTTPS, HTTP, ICMP, ARP"""
+
+    # DNS — check before UDP since DNS runs on UDP
     if pkt.haslayer(DNS):
         return "DNS"
+
     if pkt.haslayer(TCP):
-        # Port 443 → HTTPS, everything else → TCP
-        tcp = pkt[TCP] # This extracts the TCP layer from the packet so we can inspect its source and destination ports
-        if tcp.dport == 443 or tcp.sport == 443: # If either the source or destination port is 443, we classify it as HTTPS traffic
-            return "HTTPS"
+        tcp = pkt[TCP]
+
+        # HTTP — port 80
+        if tcp.dport == 80 or tcp.sport == 80:
+            return "HTTP"
+
+        # HTTPS — port 443 WITH actual payload data
+        if tcp.dport == 443 or tcp.sport == 443:
+            if pkt.haslayer(Raw):
+                return "HTTPS"
+            return "TCP"   # SYN, ACK, FIN — control packets, no payload
+
         return "TCP"
+
     if pkt.haslayer(UDP):
         return "UDP"
+
     if pkt.haslayer(ICMP):
         return "ICMP"
+
     if pkt.haslayer(ARP):
         return "ARP"
+
     return "OTHER"
 
 def extract_features(pcap_path: str) -> dict:
@@ -42,7 +57,7 @@ def extract_features(pcap_path: str) -> dict:
     bytes_per_second    : dict  # {second_offset: bytes} for timeline (FR-7)
     """
 
-    packets = rdpcap("temp.pcap") # This reads the .pcap file and returns a list of Scapy packet objects that we can analyze
+    packets = rdpcap(pcap_path) # This reads the .pcap file and returns a list of Scapy packet objects that we can analyze
     total_packets = len(packets) # This counts how many packets were captured in total
 
     protocol_labels = []
@@ -50,6 +65,9 @@ def extract_features(pcap_path: str) -> dict:
     dest_ips        = []
     dns_queries     = []
     timestamps      = []
+
+    if not packets:
+        return _empty_features()
 
     for pkt in packets:
         protocol_labels.append(_classify_packet_protocol(pkt)) # This determines the protocol of each packet and stores it in a list

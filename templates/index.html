@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <title>NetPrint — Network Fingerprint Generator</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <header>
+    <h1>NETPRINT</h1>
+    <p>Network Fingerprint Generator</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('analyze', this)">Analyze</button>
+    <button class="tab-btn"        onclick="switchTab('compare', this)">Compare</button>
+  </div>
+
+  <main>
+
+    <!-- ══════════════════════════════════════
+         ANALYZE PANEL
+    ══════════════════════════════════════ -->
+    <div id="panel-analyze" class="panel active">
+
+      <!-- Input card -->
+      <div class="input-card">
+        <h2>// Target URL</h2>
+        <div class="input-row">
+          <input id="analyze-url" class="url-input" type="text"
+                 placeholder="https://www.example.com"/>
+          <button class="btn btn-primary" onclick="runAnalyze()">Analyze</button>
+        </div>
+        <p id="analyze-error" class="error-msg"></p>
+      </div>
+
+      <!-- Loader — OUTSIDE input-card -->
+      <div id="analyze-loader" style="display:none;text-align:center;padding:3rem">
+        <div style="height:2px;background:#1e2d45;border-radius:2px;overflow:hidden;max-width:300px;margin:0 auto">
+          <div style="height:100%;background:linear-gradient(90deg,#00f5c4,#0ea5e9);animation:scan 1.5s ease-in-out infinite"></div>
+        </div>
+        <p style="font-family:monospace;color:#00f5c4;font-size:.85rem;letter-spacing:2px;margin-top:1rem;animation:blink 1.2s step-end infinite">
+          Capturing packets... ~10 seconds
+        </p>
+      </div>
+
+      <!-- Results — OUTSIDE input-card -->
+      <div id="analyze-results" style="display:none">
+
+        <div id="analyze-fp-card"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+
+          <div style="background:#161d2e;border:1px solid #1e2d45;border-radius:12px;padding:1.5rem">
+            <p style="color:#00f5c4;font-size:.8rem;letter-spacing:2px;margin-bottom:1rem">// PROTOCOL DISTRIBUTION</p>
+            <canvas id="chart-pie"></canvas>
+          </div>
+
+          <div style="background:#161d2e;border:1px solid #1e2d45;border-radius:12px;padding:1.5rem">
+            <p style="color:#00f5c4;font-size:.8rem;letter-spacing:2px;margin-bottom:1rem">// PACKET SIZE HISTOGRAM</p>
+            <canvas id="chart-hist"></canvas>
+          </div>
+
+          <div style="background:#161d2e;border:1px solid #1e2d45;border-radius:12px;padding:1.5rem;grid-column:1/-1">
+            <p style="color:#00f5c4;font-size:.8rem;letter-spacing:2px;margin-bottom:1rem">// TRAFFIC TIMELINE (bytes/sec)</p>
+            <canvas id="chart-timeline"></canvas>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /panel-analyze -->
+
+
+    <!-- ══════════════════════════════════════
+         COMPARE PANEL
+    ══════════════════════════════════════ -->
+    <div id="panel-compare" class="panel">
+
+      <!-- Input card -->
+      <div class="input-card">
+        <h2>// Compare Two Sites</h2>
+        <div class="input-row">
+          <div class="compare-inputs">
+            <input id="compare-url-a" class="url-input" type="text"
+                   placeholder="https://site-one.com"/>
+            <input id="compare-url-b" class="url-input" type="text"
+                   placeholder="https://site-two.com"/>
+          </div>
+          <button class="btn btn-primary" onclick="runCompare()">Compare</button>
+        </div>
+        <p id="compare-error" class="error-msg"></p>
+      </div>
+
+      <!-- Loader — OUTSIDE input-card -->
+      <div id="compare-loader" style="display:none;text-align:center;padding:3rem">
+        <div style="height:2px;background:#1e2d45;border-radius:2px;overflow:hidden;max-width:300px;margin:0 auto">
+          <div style="height:100%;background:linear-gradient(90deg,#00f5c4,#0ea5e9);animation:scan 1.5s ease-in-out infinite"></div>
+        </div>
+        <p style="font-family:monospace;color:#00f5c4;font-size:.85rem;letter-spacing:2px;margin-top:1rem;animation:blink 1.2s step-end infinite">
+          Capturing both sites... ~20 seconds
+        </p>
+      </div>
+
+      <!-- Results — OUTSIDE input-card -->
+      <div id="compare-results" style="display:none">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+          <div>
+            <p style="color:#0ea5e9;font-family:monospace;font-size:.75rem;letter-spacing:2px;margin-bottom:.75rem">// SITE A</p>
+            <div id="compare-fp-a"></div>
+          </div>
+          <div>
+            <p style="color:#0ea5e9;font-family:monospace;font-size:.75rem;letter-spacing:2px;margin-bottom:.75rem">// SITE B</p>
+            <div id="compare-fp-b"></div>
+          </div>
+        </div>
+
+        <div style="background:#161d2e;border:1px solid #1e2d45;border-radius:12px;padding:1.5rem;margin-top:1.5rem">
+          <p style="color:#00f5c4;font-family:monospace;font-size:.8rem;letter-spacing:2px;margin-bottom:1rem">// PACKET SIZE — A vs B</p>
+          <canvas id="chart-compare-bar"></canvas>
+        </div>
+
+        <div style="background:#161d2e;border:1px solid #1e2d45;border-radius:12px;padding:1.5rem;margin-top:1.5rem">
+          <p style="color:#00f5c4;font-family:monospace;font-size:.8rem;letter-spacing:2px;margin-bottom:1rem">// TRAFFIC TIMELINE — A vs B</p>
+          <canvas id="chart-compare-line"></canvas>
+        </div>
+
+      </div>
+
+    </div><!-- /panel-compare -->
+
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

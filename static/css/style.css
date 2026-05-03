@@ -1,0 +1,175 @@
+.panel { display: none; }
+.panel.active { display: block; }
+.tab-btn.active { background: green; color: white; }
+
+/* ── Variables — define colors once, use everywhere ── */
+:root {
+  --bg:      #0a0e17;
+  --surface: #111827;
+  --card:    #161d2e;
+  --border:  #1e2d45;
+  --accent:  #00f5c4;
+  --accent2: #0ea5e9;
+  --danger:  #f43f5e;
+  --text:    #e2e8f0;
+  --muted:   #64748b;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: var(--accent);
+  letter-spacing: 6px;
+}
+
+header p {
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: .4rem;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  justify-content: center;
+  max-width: 400px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: .75rem;
+  background: var(--surface);
+  border: none;
+  color: var(--muted);
+  font-size: .9rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all .25s;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.tab-btn:not(.active):hover { color: var(--accent); }
+
+/* ── Panels ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Main content area ── */
+main {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Input card ── */
+.input-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.input-card h2 {
+  color: var(--accent);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ── Input row ── */
+.input-row {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.url-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  color: var(--text);
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.url-input:focus { border-color: var(--accent); }
+.url-input::placeholder { color: var(--muted); }
+
+/* ── Button ── */
+.btn {
+  padding: .75rem 2rem;
+  border-radius: 8px;
+  border: none;
+  font-size: .9rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all .2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 20px rgba(0,245,196,.4);
+  transform: translateY(-1px);
+}
+
+/* ── Error message ── */
+.error-msg {
+  color: var(--danger);
+  font-size: .8rem;
+  margin-top: .5rem;
+  display: none;
+}
+
+/* ── Compare inputs stacked ── */
+.compare-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  flex: 1;
+}
+@keyframes scan {
+  0%   { width: 0%; margin-left: 0%; }
+  50%  { width: 60%; margin-left: 20%; }
+  100% { width: 0%; margin-left: 100%; }
+}
+
+@keyframes blink { 50% { opacity: 0; } }
